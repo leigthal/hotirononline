@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redirecting to Hot Iron...</title>
+    <script>
+        // Get the URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // Build the custom URL scheme with all parameters
+        let redirectUrl = 'hotiron://withings-callback';
+        
+        // Preserve all query parameters from Withings
+        const queryString = window.location.search;
+        if (queryString) {
+            redirectUrl += queryString;
+        }
+        
+        // Try to open the app
+        window.location.href = redirectUrl;
+        
+        // Fallback message if app doesn't open
+        setTimeout(function() {
+            document.getElementById('fallback').style.display = 'block';
+        }, 2000);
+    </script>
+</head>
+<body>
+    <div style="text-align: center; padding: 50px; font-family: Arial, sans-serif;">
+        <h1>Redirecting to Hot Iron...</h1>
+        <p>If the app doesn't open automatically, <a href="hotiron://withings-callback">click here</a>.</p>
+        <div id="fallback" style="display: none; margin-top: 20px; color: #666;">
+            <p>If you don't have the Hot Iron app installed, please install it from the App Store.</p>
+        </div>
+    </div>
+</body>
+</html>
